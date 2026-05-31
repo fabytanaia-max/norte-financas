@@ -315,3 +315,57 @@ input[type=range] { accent-color: var(--gold); }
 @media (max-width: 540px) {
   .month-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   NOVAS SECÇÕES v3 — gráfico, orçamento, metas, simulador
+   ============================================================ */
+.dot.rate { background: var(--gold, #d8b878); }
+
+/* Segmentos pequenos (toggle de métrica/método) */
+.seg-sm { gap: 6px; }
+.seg-sm .seg-btn { padding: 6px 10px; font-size: 0.78rem; }
+
+/* Botão editar */
+.edit-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1; }
+.edit-btn:hover { color: var(--accent); }
+.ri-right { display: flex; align-items: center; gap: 8px; }
+
+/* Gráfico */
+#chartWrap { width: 100%; }
+#chart { width: 100%; height: auto; display: block; }
+
+/* Orçamento 50/30/20 */
+.budget-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.budget-cell { display: grid; gap: 6px; }
+.bud-top { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 0.92rem; }
+.bud-top .ok { color: var(--save); font-weight: 700; }
+.bud-top .warn { color: var(--out); font-weight: 700; }
+.bud-top small { font-weight: 500; }
+.passive-fill.warnbar { background: linear-gradient(90deg, #c9893f, var(--out)); }
+
+/* Metas */
+.goals { display: grid; gap: 14px; }
+.goal { display: grid; gap: 7px; }
+.goal.done .goal-name { color: var(--save); }
+.goal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.goal-name { font-weight: 600; }
+.goal-vals { color: var(--muted); font-size: 0.85rem; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* Simulador */
+.sim-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.sim-row label { display: grid; gap: 5px; font-size: 0.8rem; color: var(--muted); }
+.sim-result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sim-result > div { display: grid; gap: 3px; padding: 14px; border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)); }
+.sim-result strong { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sim-result strong.in { color: var(--in); }
+.sim-result strong.big { color: var(--gold-soft, #e8d2a0); font-size: 1.5rem; }
+
+/* Footer ações */
+.foot-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.btn.danger { color: var(--danger); border-color: rgba(224,124,124,0.3); }
+
+@media (max-width: 600px) {
+  .budget-grid, .sim-row, .sim-result { grid-template-columns: 1fr; }
+  .sim-row { grid-template-columns: 1fr 1fr; }
+}
