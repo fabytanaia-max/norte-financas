@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Norte · A tua bússola financeira</title>
+    <meta name="description" content="App pessoal de finanças: fontes de renda, fluxo, baldes de alocação e um conselheiro por princípios. Local e privado." />
+    <meta name="theme-color" content="#0f1f1c" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="logo">◇</span> Norte</div>
+      <button class="icon-btn" id="openSettings" title="Definições" aria-label="Definições">⚙</button>
+    </header>
+
+    <main class="app">
+      <!-- VISÃO GERAL -->
+      <section class="card hero-card">
+        <p class="muted">Saldo atual</p>
+        <h1 class="balance" id="balanceTotal">0$00</h1>
+        <p class="muted small balance-edit">
+          saldo de partida <input type="number" id="saldoBase" min="0" step="100" placeholder="0" /> + movimentos
+        </p>
+        <div class="hero-flow">
+          <div><span class="dot in"></span> Entra <strong id="flowIn">0$00</strong><small>/mês</small></div>
+          <div><span class="dot out"></span> Sai <strong id="flowOut">0$00</strong><small>/mês</small></div>
+          <div class="leftover"><span class="dot save"></span> Sobra <strong id="flowLeft">0$00</strong><small>/mês</small></div>
+        </div>
+        <div class="passive-bar" title="Proporção da renda que é passiva">
+          <div class="passive-fill" id="passiveFill"></div>
+        </div>
+        <p class="muted small" id="passiveLabel">Renda passiva: 0%</p>
+      </section>
+
+      <!-- ESTE MÊS (consciente da data de hoje) -->
+      <section class="card month-card">
+        <div class="card-head">
+          <h2>📅 Este mês</h2>
+          <span class="step-pill" id="monthLabel">—</span>
+        </div>
+        <div class="month-grid">
+          <div class="month-cell">
+            <span class="mc-label">Já recebido</span>
+            <strong class="mc-val in" id="mRecebido">0$00</strong>
+            <small class="muted" id="mAReceber">a receber: 0$00</small>
+          </div>
+          <div class="month-cell">
+            <span class="mc-label">Já pago</span>
+            <strong class="mc-val out" id="mPago">0$00</strong>
+            <small class="muted" id="mAPagar">a pagar: 0$00</small>
+          </div>
+          <div class="month-cell">
+            <span class="mc-label">Saldo projetado fim do mês</span>
+            <strong class="mc-val" id="mProjetado">0$00</strong>
+            <small class="muted" id="mDiasRestantes">—</small>
+          </div>
+        </div>
+        <div class="month-timeline"><div class="month-progress" id="monthProgress"></div></div>
+        <p class="muted small" id="monthHint">—</p>
+      </section>
+
+      <!-- CONSELHEIRO -->
+      <section class="card advisor-card">
+        <div class="card-head">
+          <h2>🧭 Conselheiro</h2>
+          <span class="step-pill" id="advisorStep">—</span>
+        </div>
+        <div id="advisorBody" class="advisor-body"></div>
+        <div class="advisor-actions">
+          <button class="btn ghost" id="askAiBtn">💬 Perguntar à IA</button>
+        </div>
+      </section>
+
+      <!-- FONTES DE RENDA -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Fontes de renda</h2>
+          <button class="btn small" id="addIncomeBtn">+ Adicionar</button>
+        </div>
+        <ul class="list" id="incomeList"></ul>
+        <p class="muted small empty" id="incomeEmpty">Ainda sem fontes de renda. Adiciona a primeira.</p>
+      </section>
+
+      <!-- GASTOS -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Gastos fixos</h2>
+          <button class="btn small" id="addExpenseBtn">+ Adicionar</button>
+        </div>
+        <ul class="list" id="expenseList"></ul>
+        <p class="muted small empty" id="expenseEmpty">Ainda sem gastos registados.</p>
+      </section>
+
+      <!-- MOVIMENTOS (lançamentos com data) -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Movimentos</h2>
+          <button class="btn small" id="addMoveBtn">+ Lançar</button>
+        </div>
+        <p class="muted small">Regista quando entra ou sai dinheiro de facto (com a data). É isto que mantém o teu saldo real.</p>
+        <ul class="list" id="moveList"></ul>
+        <p class="muted small empty" id="moveEmpty">Sem movimentos. Lança a primeira entrada ou saída.</p>
+      </section>
+
+      <!-- DÍVIDA E RESERVA -->
+      <section class="card grid-2">
+        <div>
+          <h2 class="h-sm">Reserva de emergência</h2>
+          <div class="mini-row">
+            <label>Tenho <input type="number" id="reserveHave" min="0" step="100" placeholder="0" /></label>
+            <label>Meta <input type="number" id="reserveGoal" min="0" step="100" placeholder="0" /></label>
+          </div>
+          <div class="passive-bar"><div class="passive-fill alt" id="reserveFill"></div></div>
+          <p class="muted small" id="reserveLabel">—</p>
+        </div>
+        <div>
+          <h2 class="h-sm">Dívida cara</h2>
+          <div class="mini-row">
+            <label>Total <input type="number" id="debtTotal" min="0" step="100" placeholder="0" /></label>
+            <label>Juro % <input type="number" id="debtRate" min="0" step="1" placeholder="0" /></label>
+          </div>
+          <p class="muted small" id="debtLabel">Sem dívida registada.</p>
+        </div>
+      </section>
+
+      <!-- BALDES DE ALOCAÇÃO -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Baldes — para onde vai o que sobra</h2>
+          <span class="muted small" id="bucketsSum">100%</span>
+        </div>
+        <div id="bucketList" class="buckets"></div>
+        <p class="muted small">Ajusta os % conforme o degrau em que estás. O conselheiro sugere a divisão ideal.</p>
+      </section>
+
+      <footer class="foot">
+        <p class="muted small">⚠️ Educação financeira, não recomendação de investimento. Os teus dados ficam só neste dispositivo.</p>
+        <button class="btn ghost small" id="resetBtn">Apagar todos os dados</button>
+      </footer>
+    </main>
+
+    <!-- MODAL: adicionar/editar item -->
+    <div class="modal" id="itemModal" hidden>
+      <div class="modal-box">
+        <h3 id="itemModalTitle">Adicionar</h3>
+        <label class="field">Nome <input type="text" id="itemName" placeholder="Ex.: Salário, Freelance, Renda de casa" /></label>
+        <label class="field">Valor (CVE) <input type="number" id="itemValue" min="0" step="100" placeholder="0" /></label>
+        <label class="field">Dia do mês (1–31)
+          <input type="number" id="itemDay" min="1" max="31" step="1" placeholder="Ex.: 5" />
+        </label>
+        <div class="field" id="typeField">
+          <span>Tipo de renda</span>
+          <div class="seg">
+            <button type="button" class="seg-btn is-active" data-type="ativa">Ativa (troco tempo)</button>
+            <button type="button" class="seg-btn" data-type="passiva">Passiva (trabalha só)</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="itemCancel">Cancelar</button>
+          <button class="btn" id="itemSave">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: lançar movimento -->
+    <div class="modal" id="moveModal" hidden>
+      <div class="modal-box">
+        <h3>Lançar movimento</h3>
+        <div class="field">
+          <span>Tipo</span>
+          <div class="seg">
+            <button type="button" class="seg-btn is-active" data-move="in">Entrou (+)</button>
+            <button type="button" class="seg-btn" data-move="out">Saiu (−)</button>
+          </div>
+        </div>
+        <label class="field">Descrição <input type="text" id="moveName" placeholder="Ex.: Pagamento de cliente, Compras" /></label>
+        <label class="field">Valor (CVE) <input type="number" id="moveValue" min="0" step="100" placeholder="0" /></label>
+        <label class="field">Data <input type="date" id="moveDate" /></label>
+        <div class="modal-actions">
+          <button class="btn ghost" id="moveCancel">Cancelar</button>
+          <button class="btn" id="moveSave">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: definições / IA -->
+    <div class="modal" id="settingsModal" hidden>
+      <div class="modal-box">
+        <h3>Conselheiro IA (opcional)</h3>
+        <p class="muted small">
+          Liga uma IA para conversar sobre as tuas finanças. A chave fica <strong>só neste dispositivo</strong>.
+          Ao usar, os teus números são enviados ao fornecedor de IA que escolheres. Há custo por uso.
+        </p>
+        <label class="field">Fornecedor (Base URL)
+          <input type="text" id="aiBaseUrl" placeholder="https://api.openai.com/v1" />
+        </label>
+        <label class="field">Modelo <input type="text" id="aiModel" placeholder="gpt-4o-mini" /></label>
+        <label class="field">Chave de API <input type="password" id="aiKey" placeholder="sk-..." /></label>
+        <div class="modal-actions">
+          <button class="btn ghost" id="settingsClose">Fechar</button>
+          <button class="btn" id="settingsSave">Guardar</button>
+        </div>
+        <p class="muted small" id="aiStatus"></p>
+      </div>
+    </div>
+
+    <!-- MODAL: chat IA -->
+    <div class="modal" id="chatModal" hidden>
+      <div class="modal-box chat-box">
+        <div class="card-head"><h3>💬 Conselheiro IA</h3><button class="icon-btn" id="chatClose">✕</button></div>
+        <div class="chat-log" id="chatLog"></div>
+        <form class="chat-input" id="chatForm">
+          <input type="text" id="chatText" placeholder="Ex.: o que faço com o que sobra este mês?" autocomplete="off" />
+          <button class="btn" type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

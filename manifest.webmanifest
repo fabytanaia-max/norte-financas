@@ -1,0 +1,16 @@
+{
+  "name": "Norte · Bússola Financeira",
+  "short_name": "Norte",
+  "description": "App pessoal de finanças: fontes de renda, fluxo, baldes e conselheiro por princípios. Local e privado.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1f1c",
+  "theme_color": "#0f1f1c",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230f1f1c'/%3E%3Ctext x='96' y='130' font-size='110' text-anchor='middle' fill='%237fd1b9'%3E%E2%97%87%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
